@@ -221,6 +221,10 @@ a:hover{text-decoration-thickness:3px}
   .spec dt{padding-bottom:0;border-top-width:2px}
   .spec dd{border-top:0;padding-top:.2rem}
 }
+.hero{position:relative;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;z-index:0;pointer-events:none}
+.hero>.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .w1,.w2,.wm-line,.tag{animation:none}
@@ -281,6 +285,7 @@ a:hover{text-decoration-thickness:3px}
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/media/hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="/media/hero.webm" type="video/webm" media="(orientation: landscape)"><source src="/media/hero.mp4" type="video/mp4" media="(orientation: landscape)"><source src="/media/hero-portrait.webm" type="video/webm"><source src="/media/hero-portrait.mp4" type="video/mp4"></video>
     <div class="wrap">
       <div>
         <p class="tag">For sale by the owner</p>
@@ -605,5 +610,6 @@ a:hover{text-decoration-thickness:3px}
 })();
 </script>
 <script type='text/plain' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8662991f15b94a83a6270d33c687d300"}'></script><script>(function(){var off=0,k='stampede_nocount',v='';try{var q=new URLSearchParams(location.search);v=q.get('nocount');if(v!==null){q.delete('nocount');var r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}}catch(e){}if(v==='1')off=1;try{var s=window.localStorage;if(v==='1')s.setItem(k,'1');if(v==='0')s.removeItem(k);if(s.getItem(k)==='1')off=1}catch(e){}if(off)return;var t=document.querySelector('script[data-cf-beacon]');if(!t)return;var n=document.createElement('script');n.type='module';n.src=t.getAttribute('src');n.setAttribute('data-cf-beacon',t.getAttribute('data-cf-beacon'));document.head.appendChild(n)})()</script>
+<script>(function(){var v=document.querySelector(".hero-video");if(!v)return;var c=navigator.connection;if(c&&c.saveData){v.remove();return;}if(matchMedia("(orientation: portrait)").matches){v.poster="/media/hero-portrait-poster.jpg";}})();</script>
 </body>
 </html>
